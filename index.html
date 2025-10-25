@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>לוח התקדמות עובדים</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>לוח התקדמות עובדים</h1>
+    <div class="filters">
+      <button onclick="setFilter('daily')">יומי</button>
+      <button onclick="setFilter('weekly')">שבועי</button>
+      <button onclick="setFilter('monthly')">חודשי</button>
+      <button onclick="setFilter('total')">סה״כ</button>
+      <button onclick="summarizeMonth()">סכם חודש</button>
+      <select id="groupFilter" onchange="filterGroup(this.value)">
+        <option value="all">כל העובדים</option>
+        <option value="foreign">עובדים זרים</option>
+        <option value="local">עובדים מקומיים</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <section class="chart-section">
+      <canvas id="progressChart"></canvas>
+    </section>
+
+    <aside class="sidebar">
+      <div class="top3">
+        <h3>שלושת המובילים</h3>
+        <ul id="top3List"></ul>
+      </div>
+      <div class="notes">
+        <h3>הערות</h3>
+        <textarea id="notesBox" placeholder="כתוב הערה..."></textarea>
+      </div>
+      <div class="admin">
+        <input id="adminPass" type="password" placeholder="סיסמת מנהל">
+        <button onclick="login()">כניסת מנהל</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
